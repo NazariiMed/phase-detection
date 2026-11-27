@@ -21,12 +21,11 @@ from __future__ import annotations
 import logging
 import numpy as np
 from skimage.restoration import denoise_nl_means, estimate_sigma
-from .base import BasePreprocessor
 
 log = logging.getLogger(__name__)
 
 
-class NLMPreprocessor(BasePreprocessor):
+class NLMPreprocessor:
     def __init__(self, h: float | None = None, patch_size: int = 7,
                  patch_distance: int = 11, fast_mode: bool = True):
         self.h = h
