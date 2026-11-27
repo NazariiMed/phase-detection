@@ -1,0 +1,10 @@
+{
+  "type": "duplex",
+  "image_shape": [
+    512,
+    512
+  ],
+  "n_phases": 2,
+  "volume_fraction": 0.40000152587890625,
+  "grains": []
+}
