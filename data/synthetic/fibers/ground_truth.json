@@ -4,8 +4,18 @@
     512,
     512
   ],
-  "n_phases": 2,
-  "volume_fraction": 0.04984637252502377,
+  "n_phases": 3,
+  "phase_intensities": [
+    30,
+    160,
+    220
+  ],
+  "phase_fractions": [
+    0.9500083923339844,
+    0.02384185791015625,
+    0.026149749755859375
+  ],
+  "volume_fraction": 0.049991607666015625,
   "grains": [
     {
       "id": 1,
@@ -14,8 +24,8 @@
       "semi_a": 29.348901213899083,
       "semi_b": 5.650112677456998,
       "angle_deg": 154.54762558404883,
-      "brightness_label": 0,
-      "area_px": 520.9533414313684
+      "area_px": 524.0,
+      "brightness_label": 1
     },
     {
       "id": 2,
@@ -24,8 +34,8 @@
       "semi_a": 34.390558790918895,
       "semi_b": 5.053200452625198,
       "angle_deg": 141.4915749498517,
-      "brightness_label": 1,
-      "area_px": 545.953471102571
+      "area_px": 549.0,
+      "brightness_label": 2
     },
     {
       "id": 3,
@@ -34,8 +44,8 @@
       "semi_a": 19.269950605814532,
       "semi_b": 2.524285105639843,
       "angle_deg": 115.89572161451962,
-      "brightness_label": 0,
-      "area_px": 152.81601801267
+      "area_px": 152.0,
+      "brightness_label": 1
     },
     {
       "id": 4,
@@ -44,8 +54,8 @@
       "semi_a": 15.680968044619423,
       "semi_b": 2.716295627824579,
       "angle_deg": 11.487106098751559,
-      "brightness_label": 1,
-      "area_px": 133.81345282836426
+      "area_px": 135.0,
+      "brightness_label": 2
     },
     {
       "id": 5,
@@ -54,8 +64,8 @@
       "semi_a": 28.952193502134346,
       "semi_b": 6.0662977161026275,
       "angle_deg": 174.7256443910826,
-      "brightness_label": 0,
-      "area_px": 551.7661654302168
+      "area_px": 553.0,
+      "brightness_label": 1
     },
     {
       "id": 6,
@@ -64,8 +74,8 @@
       "semi_a": 14.86596769629919,
       "semi_b": 2.7872269589440424,
       "angle_deg": 7.88467784170118,
-      "brightness_label": 1,
-      "area_px": 130.1713447567635
+      "area_px": 132.0,
+      "brightness_label": 2
     },
     {
       "id": 7,
@@ -74,8 +84,8 @@
       "semi_a": 28.61905389769543,
       "semi_b": 3.6515312543868497,
       "angle_deg": 58.64856446486735,
-      "brightness_label": 0,
-      "area_px": 328.30701877125136
+      "area_px": 329.0,
+      "brightness_label": 1
     },
     {
       "id": 8,
@@ -84,8 +94,8 @@
       "semi_a": 14.736783977107143,
       "semi_b": 4.037909246237134,
       "angle_deg": 85.62688672066807,
-      "brightness_label": 1,
-      "area_px": 186.9429724422753
+      "area_px": 186.0,
+      "brightness_label": 2
     },
     {
       "id": 9,
@@ -94,8 +104,8 @@
       "semi_a": 20.92879797180827,
       "semi_b": 2.921632789470242,
       "angle_deg": 126.04771836040484,
-      "brightness_label": 0,
-      "area_px": 192.0966487460203
+      "area_px": 192.0,
+      "brightness_label": 1
     },
     {
       "id": 10,
@@ -104,8 +114,8 @@
       "semi_a": 30.119108937420048,
       "semi_b": 6.100206258085514,
       "angle_deg": 51.89905870744394,
-      "brightness_label": 1,
-      "area_px": 577.2135419065264
+      "area_px": 585.0,
+      "brightness_label": 2
     },
     {
       "id": 11,
@@ -114,8 +124,8 @@
       "semi_a": 29.67310943755346,
       "semi_b": 4.691953882610887,
       "angle_deg": 126.92976815274032,
-      "brightness_label": 0,
-      "area_px": 437.3878006235688
+      "area_px": 440.0,
+      "brightness_label": 1
     },
     {
       "id": 12,
@@ -124,8 +134,8 @@
       "semi_a": 12.863251838399336,
       "semi_b": 2.028259508357128,
       "angle_deg": 84.79731710576385,
-      "brightness_label": 1,
-      "area_px": 81.9641927004476
+      "area_px": 77.0,
+      "brightness_label": 2
     },
     {
       "id": 13,
@@ -134,8 +144,8 @@
       "semi_a": 25.86795800001477,
       "semi_b": 4.484816213822788,
       "angle_deg": 100.65728893417443,
-      "brightness_label": 0,
-      "area_px": 364.46570619540154
+      "area_px": 368.0,
+      "brightness_label": 1
     },
     {
       "id": 14,
@@ -144,8 +154,8 @@
       "semi_a": 20.213216093115904,
       "semi_b": 2.7815017684892953,
       "angle_deg": 42.10910745576133,
-      "brightness_label": 1,
-      "area_px": 176.63006632912183
+      "area_px": 179.0,
+      "brightness_label": 2
     },
     {
       "id": 15,
@@ -154,8 +164,8 @@
       "semi_a": 17.33984394416709,
       "semi_b": 2.7481760864219753,
       "angle_deg": 100.2657874214301,
-      "brightness_label": 0,
-      "area_px": 149.70614026777133
+      "area_px": 151.0,
+      "brightness_label": 1
     },
     {
       "id": 16,
@@ -164,8 +174,8 @@
       "semi_a": 14.174322997692597,
       "semi_b": 4.552448429772336,
       "angle_deg": 16.208614939615515,
-      "brightness_label": 1,
-      "area_px": 202.7202963990678
+      "area_px": 205.0,
+      "brightness_label": 2
     },
     {
       "id": 17,
@@ -174,8 +184,8 @@
       "semi_a": 14.031794475840044,
       "semi_b": 2.5488145065713197,
       "angle_deg": 27.416178488370313,
-      "brightness_label": 0,
-      "area_px": 112.3573060894445
+      "area_px": 112.0,
+      "brightness_label": 1
     },
     {
       "id": 18,
@@ -184,8 +194,8 @@
       "semi_a": 25.75706482797221,
       "semi_b": 5.355942424824848,
       "angle_deg": 15.77698547689818,
-      "brightness_label": 1,
-      "area_px": 433.3932505365122
+      "area_px": 433.0,
+      "brightness_label": 2
     },
     {
       "id": 19,
@@ -194,8 +204,8 @@
       "semi_a": 32.71451726769018,
       "semi_b": 5.034136755373652,
       "angle_deg": 47.85659306271352,
-      "brightness_label": 0,
-      "area_px": 517.386864058926
+      "area_px": 515.0,
+      "brightness_label": 1
     },
     {
       "id": 20,
@@ -204,8 +214,8 @@
       "semi_a": 24.480489223547398,
       "semi_b": 6.303127442471822,
       "angle_deg": 154.1905711366276,
-      "brightness_label": 1,
-      "area_px": 484.75919262206975
+      "area_px": 484.0,
+      "brightness_label": 2
     },
     {
       "id": 21,
@@ -214,8 +224,8 @@
       "semi_a": 20.802325994377593,
       "semi_b": 3.3899089299269614,
       "angle_deg": 105.1376344042924,
-      "brightness_label": 0,
-      "area_px": 221.5388013769563
+      "area_px": 215.0,
+      "brightness_label": 1
     },
     {
       "id": 22,
@@ -224,8 +234,8 @@
       "semi_a": 22.349770481112973,
       "semi_b": 4.807119639939187,
       "angle_deg": 26.01435399588844,
-      "brightness_label": 1,
-      "area_px": 337.5264963208119
+      "area_px": 335.0,
+      "brightness_label": 2
     },
     {
       "id": 23,
@@ -234,8 +244,8 @@
       "semi_a": 14.264824213422152,
       "semi_b": 1.8706492743147822,
       "angle_deg": 104.5910051460711,
-      "brightness_label": 0,
-      "area_px": 83.83177595576967
+      "area_px": 83.0,
+      "brightness_label": 1
     },
     {
       "id": 24,
@@ -244,8 +254,8 @@
       "semi_a": 10.570096775742437,
       "semi_b": 1.35639335174941,
       "angle_deg": 86.81461864972204,
-      "brightness_label": 1,
-      "area_px": 45.041670448421684
+      "area_px": 47.0,
+      "brightness_label": 2
     },
     {
       "id": 25,
@@ -254,8 +264,8 @@
       "semi_a": 22.16645827095401,
       "semi_b": 4.064603671872865,
       "angle_deg": 168.8087618954969,
-      "brightness_label": 0,
-      "area_px": 283.0507992092781
+      "area_px": 285.0,
+      "brightness_label": 1
     },
     {
       "id": 26,
@@ -264,8 +274,8 @@
       "semi_a": 16.67439157729734,
       "semi_b": 3.579851116742544,
       "angle_deg": 93.7210324448768,
-      "brightness_label": 1,
-      "area_px": 187.5274438523865
+      "area_px": 192.0,
+      "brightness_label": 2
     },
     {
       "id": 27,
@@ -274,8 +284,8 @@
       "semi_a": 13.506227224965269,
       "semi_b": 2.340693972295549,
       "angle_deg": 19.54363340437984,
-      "brightness_label": 0,
-      "area_px": 99.31813627578157
+      "area_px": 101.0,
+      "brightness_label": 1
     },
     {
       "id": 28,
@@ -284,8 +294,8 @@
       "semi_a": 26.485565867297545,
       "semi_b": 3.991812111691305,
       "angle_deg": 138.35654854517827,
-      "brightness_label": 1,
-      "area_px": 332.1461481502048
+      "area_px": 335.0,
+      "brightness_label": 2
     },
     {
       "id": 29,
@@ -294,8 +304,8 @@
       "semi_a": 17.272945953502965,
       "semi_b": 3.0981275309910257,
       "angle_deg": 46.07371630216849,
-      "brightness_label": 0,
-      "area_px": 168.1185276443753
+      "area_px": 170.0,
+      "brightness_label": 1
     },
     {
       "id": 30,
@@ -304,8 +314,8 @@
       "semi_a": 11.122765484808225,
       "semi_b": 2.149125123546497,
       "angle_deg": 178.62760153005067,
-      "brightness_label": 1,
-      "area_px": 75.09730543811953
+      "area_px": 76.0,
+      "brightness_label": 2
     },
     {
       "id": 31,
@@ -314,8 +324,8 @@
       "semi_a": 22.971459009661228,
       "semi_b": 5.015990914087728,
       "angle_deg": 138.96223777997784,
-      "brightness_label": 0,
-      "area_px": 361.9888501020958
+      "area_px": 360.0,
+      "brightness_label": 1
     },
     {
       "id": 32,
@@ -324,8 +334,8 @@
       "semi_a": 12.361666701537882,
       "semi_b": 1.8357235008897475,
       "angle_deg": 47.24289286611564,
-      "brightness_label": 1,
-      "area_px": 71.2909119670783
+      "area_px": 70.0,
+      "brightness_label": 2
     },
     {
       "id": 33,
@@ -334,8 +344,8 @@
       "semi_a": 13.068948310287151,
       "semi_b": 1.8264038275731942,
       "angle_deg": 27.59117699240893,
-      "brightness_label": 0,
-      "area_px": 74.98723178985
+      "area_px": 76.0,
+      "brightness_label": 1
     },
     {
       "id": 34,
@@ -344,8 +354,8 @@
       "semi_a": 13.59743756378127,
       "semi_b": 4.429592397784446,
       "angle_deg": 41.33808539979395,
-      "brightness_label": 1,
-      "area_px": 189.22160032157154
+      "area_px": 191.0,
+      "brightness_label": 2
     },
     {
       "id": 35,
@@ -354,8 +364,8 @@
       "semi_a": 14.99439129150144,
       "semi_b": 2.1357637462925547,
       "angle_deg": 128.7732833308443,
-      "brightness_label": 0,
-      "area_px": 100.60786267763856
+      "area_px": 102.0,
+      "brightness_label": 1
     },
     {
       "id": 36,
@@ -364,8 +374,8 @@
       "semi_a": 33.89058142617425,
       "semi_b": 7.646393068957926,
       "angle_deg": 166.4655172761649,
-      "brightness_label": 1,
-      "area_px": 814.1145411061043
+      "area_px": 816.0,
+      "brightness_label": 2
     },
     {
       "id": 37,
@@ -374,8 +384,8 @@
       "semi_a": 30.73571537206841,
       "semi_b": 4.400821786755449,
       "angle_deg": 41.875333553958065,
-      "brightness_label": 0,
-      "area_px": 424.93938049669345
+      "area_px": 426.0,
+      "brightness_label": 1
     },
     {
       "id": 38,
@@ -384,8 +394,8 @@
       "semi_a": 13.596798324278566,
       "semi_b": 1.7879108858756305,
       "angle_deg": 29.79571009235007,
-      "brightness_label": 1,
-      "area_px": 76.37168932603235
+      "area_px": 74.0,
+      "brightness_label": 2
     },
     {
       "id": 39,
@@ -394,8 +404,8 @@
       "semi_a": 12.887251591633873,
       "semi_b": 4.149494565769841,
       "angle_deg": 9.97117364956682,
-      "brightness_label": 0,
-      "area_px": 167.99849067935307
+      "area_px": 168.0,
+      "brightness_label": 1
     },
     {
       "id": 40,
@@ -404,8 +414,8 @@
       "semi_a": 19.840761420800707,
       "semi_b": 4.322647896407012,
       "angle_deg": 90.81472266400142,
-      "brightness_label": 1,
-      "area_px": 269.4375177817049
+      "area_px": 273.0,
+      "brightness_label": 2
     },
     {
       "id": 41,
@@ -414,8 +424,8 @@
       "semi_a": 23.093823717940932,
       "semi_b": 6.582513457464147,
       "angle_deg": 150.02253968194074,
-      "brightness_label": 0,
-      "area_px": 477.5704808611501
+      "area_px": 483.0,
+      "brightness_label": 1
     },
     {
       "id": 42,
@@ -424,8 +434,8 @@
       "semi_a": 32.566328598190424,
       "semi_b": 4.123440501706011,
       "angle_deg": 144.36465844924683,
-      "brightness_label": 1,
-      "area_px": 421.8697695619463
+      "area_px": 421.0,
+      "brightness_label": 2
     },
     {
       "id": 43,
@@ -434,8 +444,8 @@
       "semi_a": 13.302570932538599,
       "semi_b": 2.1908420386859047,
       "angle_deg": 17.11723468138823,
-      "brightness_label": 0,
-      "area_px": 91.55804731989757
+      "area_px": 88.0,
+      "brightness_label": 1
     },
     {
       "id": 44,
@@ -444,8 +454,8 @@
       "semi_a": 24.842050111658853,
       "semi_b": 3.593464055556142,
       "angle_deg": 143.12067101695547,
-      "brightness_label": 1,
-      "area_px": 280.44687902350296
+      "area_px": 281.0,
+      "brightness_label": 2
     },
     {
       "id": 45,
@@ -454,8 +464,8 @@
       "semi_a": 19.582995569435244,
       "semi_b": 2.9455074145174067,
       "angle_deg": 99.53875174552199,
-      "brightness_label": 0,
-      "area_px": 181.21290337469378
+      "area_px": 181.0,
+      "brightness_label": 1
     },
     {
       "id": 46,
@@ -464,8 +474,8 @@
       "semi_a": 34.66578862310805,
       "semi_b": 5.261319574832307,
       "angle_deg": 171.2150388006914,
-      "brightness_label": 1,
-      "area_px": 572.9881482677155
+      "area_px": 576.0,
+      "brightness_label": 2
     },
     {
       "id": 47,
@@ -474,8 +484,8 @@
       "semi_a": 11.36250787478239,
       "semi_b": 1.868358806144357,
       "angle_deg": 7.623099284430078,
-      "brightness_label": 0,
-      "area_px": 66.69362960180449
+      "area_px": 67.0,
+      "brightness_label": 1
     },
     {
       "id": 48,
@@ -484,8 +494,8 @@
       "semi_a": 13.628256366626243,
       "semi_b": 1.763006572795342,
       "angle_deg": 54.24167385264923,
-      "brightness_label": 1,
-      "area_px": 75.48212164616565
+      "area_px": 76.0,
+      "brightness_label": 2
     },
     {
       "id": 49,
@@ -494,8 +504,8 @@
       "semi_a": 13.71097474800145,
       "semi_b": 2.4741175390090504,
       "angle_deg": 72.72619033333787,
-      "brightness_label": 0,
-      "area_px": 106.57087502885112
+      "area_px": 109.0,
+      "brightness_label": 1
     },
     {
       "id": 50,
@@ -504,8 +514,8 @@
       "semi_a": 13.352365246819133,
       "semi_b": 3.0412793776050377,
       "angle_deg": 54.846828676949634,
-      "brightness_label": 1,
-      "area_px": 127.57465234351595
+      "area_px": 127.0,
+      "brightness_label": 2
     }
   ]
 }

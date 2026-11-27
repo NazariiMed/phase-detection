@@ -45,18 +45,16 @@ most of the real images.
 ## Data
 
 ```
-data/synthetic/<type>/<type>.tif + ground_truth.json   12 images, 512×512 (from rec_tools/synthetic/data)
-data/real/1.tif … 8.tif                                8 SEM BSE images, 1024×887, 16-bit (from rec_tools/data)
+data/synthetic/<type>/<type>.tif        12 images, 512×512, from reconstruction/synthetic/generate.py
+                      phases.tif        pixel ground truth: phase id per pixel, 0 = darkest
+                      ground_truth.json n_phases, phase_intensities, phase_fractions, volume_fraction, grains
+data/real/1.tif … 8.tif                 8 SEM BSE images, 1024×887, 16-bit (from rec_tools/data)
 ```
 
-Phase counts used in fixed mode (`run.py`):
-- **synthetic:** 3 for core_shell (matrix, shell, core) and for fibers, needles, particles and
-  polygons (matrix + two inclusion intensities, 160 and 220); 2 for the rest. bimodal is 2 (matrix +
-  particles): its small particles are drawn greyer (~160) than the large ones (~200), but it is one phase.
-  `ground_truth.json` `n_phases` is not usable here: the generator writes its `--n_phases` argument
-  (default 2) into every file regardless of type. polycrystal is really a continuum of grain grey levels
-  and uses 2.
-- **real:** always 3 (dark grains, light-grey phase, bright matrix).
+A phase is one grey level of the noise-free synthetic image. For example, core_shell has 3 phases
+(matrix, shell, core), and bimodal has 3 (matrix; large particles at 200; small particles at 160).
+Fixed mode uses `n_phases` from `ground_truth.json` for synthetic images and **3** for the real ones
+(dark grains, light-grey phase, bright matrix).
 
 ## Results
 
@@ -64,17 +62,16 @@ Phase counts used in fixed mode (`run.py`):
 
 | | auto | fixed |
 |---|---|---|
-| synthetic (11, without polycrystal) | right phase count on 11/11 | — |
+| synthetic (12) | right phase count on 12/12 | pixel accuracy 99.1–100% (vs `phases.tif`) |
 | real (3 phases) | right phase count, correctly split, on 3/8 (4, 5, 6); the others merge the light-grey phase into the bright one | consistent split on all 8: dark 8–34%, light-grey 25–41%, bright 38–62% |
 
-In fixed mode the synthetic inclusion fractions (sum of all phases except the darkest; for foam, the darkest
-phase) are within 1.5 pp of `volume_fraction`, with two exceptions:
-- **polygons:** 5 pp low, because anti-aliased edges get assigned to the background.
-- **needles:** 1.5 pp low, because the needle edges blurred by NLM get assigned to the background.
+On synthetic images the remaining errors are at phase boundaries. Needles are the worst case
+(99.1%): their thin edges, blurred by NLM, go to the background, so the needle phases come out at
+0.7% + 0.8% instead of 1.1% + 1.2%.
 
 ## Notes
 
-- There are no pixel masks, so per-pixel accuracy is unverified, especially on the real images.
+- The real images have no pixel masks, so per-pixel accuracy is verified on synthetic data only.
 - With a wrong `n_phases` the map still looks plausible. A phase covering only a few % of the image,
   or confidence dropping across whole regions rather than just at boundaries, are signs the count is wrong.
 - Using spatial information to make auto mode work on the real images was tried (sampling only

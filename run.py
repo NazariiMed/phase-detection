@@ -5,6 +5,7 @@ Phase detection on the bundled dataset: NLM denoising + GMM, in auto and fixed m
     python run.py my.tif --phases 3    # one image of your own
 
 Writes results/<name>.png (input | auto | fixed) and results/summary.md.
+Synthetic images are compared with their ground truth (ground_truth.json, phases.tif).
 """
 
 from __future__ import annotations
@@ -16,37 +17,28 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import tifffile
 
 from phase_detection import GMMDetector, NLMPreprocessor, load_image
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "results"
 
-# Phases per synthetic image. Not taken from ground_truth.json: the generator writes its
-# --n_phases CLI argument (default 2) into every file regardless of type.
-# bimodal: matrix + particles (small particles are drawn greyer, ~160 vs ~200, same phase).
-# core_shell: matrix + shell + core. particles/fibers/needles/polygons: matrix + two
-# inclusion intensities (160, 220). polycrystal is a continuum of grain grey levels.
-SYNTHETIC_PHASES = {
-    "core_shell": 3, "fibers": 3, "needles": 3, "particles": 3, "polygons": 3,
-    "bimodal": 2, "duplex": 2, "foam": 2, "graded": 2, "grain_boundary": 2, "lamellar": 2,
-    "polycrystal": 2,
-}
 REAL_PHASES = 3   # dark grains, light-grey phase, bright matrix
 
 
 def dataset():
-    """(name, path, n_phases, crop_bar, ground_truth volume fraction or None)"""
+    """(name, path, n_phases, crop_bar, ground-truth phase map or None)"""
     for d in sorted((ROOT / "data" / "synthetic").iterdir()):
         if d.is_dir():
-            vf = json.loads((d / "ground_truth.json").read_text())["volume_fraction"]
-            yield d.name, d / f"{d.name}.tif", SYNTHETIC_PHASES[d.name], False, vf
+            n_phases = json.loads((d / "ground_truth.json").read_text())["n_phases"]
+            yield d.name, d / f"{d.name}.tif", n_phases, False, tifffile.imread(d / "phases.tif")
     for p in sorted((ROOT / "data" / "real").glob("*.tif")):
         yield f"real_{p.stem}", p, REAL_PHASES, True, None
 
 
-def fractions(res):
-    return " ".join(f"{(res.phase_map == k).mean():.3f}" for k in range(res.n_phases))
+def fractions(phase_map, n_phases):
+    return " ".join(f"{(phase_map == k).mean():.3f}" for k in range(n_phases))
 
 
 def save_figure(name, image, auto, fixed):
@@ -81,15 +73,20 @@ def main():
 
     OUT.mkdir(exist_ok=True)
     nlm = NLMPreprocessor()
-    lines = ["| image | auto phases | auto fractions | fixed phases | fixed fractions | GT volume fraction |",
-             "|---|---|---|---|---|---|"]
-    for name, path, n_phases, crop_bar, vf in items:
+    lines = ["| image | phases | GT fractions | auto phases | auto fractions | fixed fractions "
+             "| fixed pixel accuracy |",
+             "|---|---|---|---|---|---|---|"]
+    for name, path, n_phases, crop_bar, truth in items:
         image = nlm.run(load_image(path, crop_bar=crop_bar))
         auto = GMMDetector().run(image)
         fixed = GMMDetector(n_phases=n_phases).run(image)
         save_figure(name, image, auto, fixed)
-        line = (f"| {name} | {auto.n_phases} | {fractions(auto)} | {fixed.n_phases} | "
-                f"{fractions(fixed)} | {'' if vf is None else f'{vf:.3f}'} |")
+        # phase ids are darkest-first in both the detector output and phases.tif
+        gt_fr = "" if truth is None else fractions(truth, n_phases)
+        acc = "" if truth is None else f"{(fixed.phase_map == truth).mean():.3f}"
+        line = (f"| {name} | {n_phases} | {gt_fr} | {auto.n_phases} | "
+                f"{fractions(auto.phase_map, auto.n_phases)} | "
+                f"{fractions(fixed.phase_map, n_phases)} | {acc} |")
         lines.append(line)
         print(line, flush=True)
 

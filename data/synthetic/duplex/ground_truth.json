@@ -5,6 +5,14 @@
     512
   ],
   "n_phases": 2,
+  "phase_intensities": [
+    50,
+    200
+  ],
+  "phase_fractions": [
+    0.5999984741210938,
+    0.40000152587890625
+  ],
   "volume_fraction": 0.40000152587890625,
   "grains": []
 }
