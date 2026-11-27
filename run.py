@@ -22,13 +22,15 @@ from phase_detection import GMMDetector, NLMPreprocessor, load_image
 ROOT = Path(__file__).parent
 OUT = ROOT / "results"
 
-# Number of phases = number of distinct grey levels in the image.
-# Note: ground_truth.json `n_phases` counts inclusion phases only, without the background,
-# so e.g. core_shell (background + shell + core) has 3 here but 2 there.
-# polycrystal is a continuum of grain grey levels; 2 is the generator's nominal value.
+# Phases per synthetic image. Not taken from ground_truth.json: the generator writes its
+# --n_phases CLI argument (default 2) into every file regardless of type.
+# bimodal: matrix + particles (small particles are drawn greyer, ~160 vs ~200, same phase).
+# core_shell: matrix + shell + core. particles/fibers/needles/polygons: matrix + two
+# inclusion intensities (160, 220). polycrystal is a continuum of grain grey levels.
 SYNTHETIC_PHASES = {
-    "bimodal": 3, "core_shell": 3, "fibers": 3, "needles": 3, "particles": 3, "polygons": 3,
-    "duplex": 2, "foam": 2, "graded": 2, "grain_boundary": 2, "lamellar": 2, "polycrystal": 2,
+    "core_shell": 3, "fibers": 3, "needles": 3, "particles": 3, "polygons": 3,
+    "bimodal": 2, "duplex": 2, "foam": 2, "graded": 2, "grain_boundary": 2, "lamellar": 2,
+    "polycrystal": 2,
 }
 REAL_PHASES = 3   # dark grains, light-grey phase, bright matrix
 

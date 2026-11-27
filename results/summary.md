@@ -2,7 +2,7 @@ Phase fractions are listed darkest phase first.
 
 | image | auto phases | auto fractions | fixed phases | fixed fractions | GT volume fraction |
 |---|---|---|---|---|---|
-| bimodal | 3 | 0.895 0.011 0.094 | 3 | 0.895 0.011 0.094 | 0.120 |
+| bimodal | 3 | 0.895 0.011 0.094 | 2 | 0.894 0.106 | 0.120 |
 | core_shell | 3 | 0.811 0.136 0.053 | 3 | 0.811 0.136 0.053 | 0.201 |
 | duplex | 2 | 0.600 0.400 | 2 | 0.600 0.400 | 0.400 |
 | fibers | 3 | 0.961 0.018 0.021 | 3 | 0.961 0.018 0.021 | 0.050 |

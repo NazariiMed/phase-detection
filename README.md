@@ -50,10 +50,12 @@ data/real/1.tif â€¦ 8.tif                                8 SEM BSE images, 1024Ã
 ```
 
 Phase counts used in fixed mode (`run.py`):
-- **synthetic:** the number of grey levels. That is 3 for bimodal, core_shell, fibers, needles,
-  particles and polygons (background + two inclusion intensities), and 2 for the rest.
-  `ground_truth.json` `n_phases` counts only the inclusions, so it is 1 lower for the 3-level images.
-  polycrystal is really a continuum of grain grey levels; it uses the generator's nominal 2.
+- **synthetic:** 3 for core_shell (matrix, shell, core) and for fibers, needles, particles and
+  polygons (matrix + two inclusion intensities, 160 and 220); 2 for the rest. bimodal is 2 (matrix +
+  particles): its small particles are drawn greyer (~160) than the large ones (~200), but it is one phase.
+  `ground_truth.json` `n_phases` is not usable here: the generator writes its `--n_phases` argument
+  (default 2) into every file regardless of type. polycrystal is really a continuum of grain grey levels
+  and uses 2.
 - **real:** always 3 (dark grains, light-grey phase, bright matrix).
 
 ## Results
